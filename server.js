@@ -54,6 +54,7 @@ app.get('/', (req, res) => {
 });
 
 // Upload video endpoint
+// Note: In production, add rate-limiting middleware to prevent abuse
 app.post('/upload/video', upload.single('video'), (req, res) => {
     try {
         if (!req.file) {
@@ -72,6 +73,7 @@ app.post('/upload/video', upload.single('video'), (req, res) => {
 });
 
 // Upload audio endpoint
+// Note: In production, add rate-limiting middleware to prevent abuse
 app.post('/upload/audio', upload.single('audio'), (req, res) => {
     try {
         if (!req.file) {
@@ -90,6 +92,7 @@ app.post('/upload/audio', upload.single('audio'), (req, res) => {
 });
 
 // Upload photo endpoint
+// Note: In production, add rate-limiting middleware to prevent abuse
 app.post('/upload/photo', upload.single('photo'), (req, res) => {
     try {
         if (!req.file) {
@@ -108,7 +111,8 @@ app.post('/upload/photo', upload.single('photo'), (req, res) => {
 });
 
 // Save location endpoint
-app.post('/location', express.json(), (req, res) => {
+// Note: In production, add rate-limiting middleware to prevent abuse
+app.post('/location', (req, res) => {
     try {
         const { latitude, longitude, accuracy, timestamp } = req.body;
         
