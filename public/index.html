@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Capture Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📹 Media Capture Application</h1>
+            <p class="subtitle">Demonstrating modern web media capture APIs</p>
+        </header>
+
+        <!-- Video Capture Section -->
+        <section class="capture-section">
+            <h2>🎥 Video Capture</h2>
+            <div class="controls">
+                <button id="startVideo" class="btn btn-primary">Start Camera</button>
+                <button id="stopVideo" class="btn btn-secondary" disabled>Stop Camera</button>
+                <button id="startRecording" class="btn btn-success" disabled>Start Recording</button>
+                <button id="stopRecording" class="btn btn-danger" disabled>Stop Recording</button>
+                <button id="takePhoto" class="btn btn-info" disabled>Take Photo</button>
+            </div>
+            <div class="media-container">
+                <video id="videoPreview" autoplay muted playsinline></video>
+                <canvas id="photoCanvas" style="display: none;"></canvas>
+            </div>
+            <div id="videoStatus" class="status"></div>
+            <div id="recordingInfo" class="info"></div>
+        </section>
+
+        <!-- Photo Preview Section -->
+        <section class="capture-section" id="photoSection" style="display: none;">
+            <h2>📷 Captured Photo</h2>
+            <div class="media-container">
+                <img id="photoPreview" alt="Captured photo">
+            </div>
+            <button id="uploadPhoto" class="btn btn-success">Upload Photo</button>
+            <div id="photoStatus" class="status"></div>
+        </section>
+
+        <!-- Audio Capture Section -->
+        <section class="capture-section">
+            <h2>🎤 Audio Capture</h2>
+            <div class="controls">
+                <button id="startAudio" class="btn btn-primary">Start Audio Recording</button>
+                <button id="stopAudio" class="btn btn-danger" disabled>Stop Audio Recording</button>
+            </div>
+            <div class="media-container">
+                <audio id="audioPreview" controls style="display: none;"></audio>
+            </div>
+            <div id="audioStatus" class="status"></div>
+        </section>
+
+        <!-- Location Section -->
+        <section class="capture-section">
+            <h2>📍 Location Services</h2>
+            <div class="controls">
+                <button id="getLocation" class="btn btn-primary">Get Current Location</button>
+                <button id="sendLocation" class="btn btn-success" disabled>Send to Server</button>
+            </div>
+            <div id="locationDisplay" class="location-display"></div>
+            <div id="locationStatus" class="status"></div>
+        </section>
+
+        <!-- Upload History -->
+        <section class="capture-section">
+            <h2>📁 Upload History</h2>
+            <div id="uploadHistory" class="upload-history"></div>
+        </section>
+
+        <footer>
+            <p>⚠️ <strong>Educational Project</strong> - Demonstrates WebRTC, MediaRecorder, and Geolocation APIs</p>
+            <p>This application requires camera, microphone, and location permissions.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
